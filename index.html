@@ -7,6 +7,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css?v=1">
 
+  <link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
   <header id="gameHeader">
@@ -49,9 +50,9 @@
     <button type="button" id="nextLevelBtn" class="btn-primary">Naslednja stopnja</button>
   </div>
 
-  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v44 🔄</span></footer>
+  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v45 🔄</span></footer>
   <script src="./generator.js?v=6"></script>
-  <script src="./game.js?v=44"></script>
+  <script src="./game.js?v=45"></script>
   <script>
     if ('serviceWorker' in navigator) {
       (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
