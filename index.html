@@ -49,9 +49,9 @@
     <button type="button" id="nextLevelBtn" class="btn-primary">Naslednja stopnja</button>
   </div>
 
-  <footer>Verzija 1.02</footer>
+  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v39 🔄</span></footer>
   <script src="./generator.js?v=6"></script>
-  <script src="./game.js?v=38"></script>
+  <script src="./game.js?v=39"></script>
   <script>
     if ('serviceWorker' in navigator) {
       (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
@@ -80,6 +80,29 @@
   <button type="button" data-dir="D" aria-label="Dol" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▼</button>
   <button type="button" data-dir="R" aria-label="Desno" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▶</button>
 </div>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update()));
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const vEl = document.getElementById('appVer');
+  if (vEl) {
+    vEl.onclick = async () => {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      location.reload(true);
+    };
+  }
+});
+</script>
 
 </body>
 </html>
