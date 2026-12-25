@@ -521,6 +521,7 @@ function drawBoard() {
 }
 
 let CAMPAIGN_LEVELS = null;
+      generateSolvableLevel(state.level);
 const ROT_C = { conv_U: 'conv_R', conv_R: 'conv_D', conv_D: 'conv_L', conv_L: 'conv_U' };
 const MIR_C = { conv_L: 'conv_R', conv_R: 'conv_L', conv_U: 'conv_U', conv_D: 'conv_D' };
 

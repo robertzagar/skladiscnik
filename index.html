@@ -49,9 +49,9 @@
     <button type="button" id="nextLevelBtn" class="btn-primary">Naslednja stopnja</button>
   </div>
 
-  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v41 🔄</span></footer>
+  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v42 🔄</span></footer>
   <script src="./generator.js?v=6"></script>
-  <script src="./game.js?v=41"></script>
+  <script src="./game.js?v=42"></script>
   <script>
     if ('serviceWorker' in navigator) {
       (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
@@ -72,12 +72,8 @@
 <style>#shopModal[hidden]{display:none!important;}</style>
 
 
-<button type="button" data-dir="U" aria-label="Gor" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▲</button>
-  <div></div>
-  <button type="button" data-dir="L" aria-label="Levo" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">◀</button>
-  <button type="button" data-dir="D" aria-label="Dol" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▼</button>
-  <button type="button" data-dir="R" aria-label="Desno" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▶</button>
-</div>
+<div></div>
+  </div>
 
 
 <script>
