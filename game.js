@@ -226,7 +226,7 @@ function tryMove(dirKey) {
         <div style="font-size:0.92rem;color:#e2e8f0;margin-bottom:4px;">Tvoje poteze: <strong>${state.moves}</strong> &nbsp;•&nbsp; Min možne: <strong>${state.par}</strong> <span style="color:#94a3b8;">(${paceTxt})</span></div>
         <div style="font-size:0.90rem;color:#e2e8f0;margin-bottom:14px;">${pbTxt}</div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button id="retryWinBtn" type="button" style="background:#334155;color:#f8fafc;border:1px solid #475569;">Ponovi stopnjo ↺</button>
+          <button id="retryWinBtn" type="button" style="background:#334155;color:#f8fafc;border:1px solid #475569;">Resetiraj stopnjo ↺</button>
           <button id="nextLevelBtn" type="button">Naslednja stopnja ➔</button>
         </div>`;
       wb.hidden = false;
