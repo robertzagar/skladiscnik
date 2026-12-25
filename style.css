@@ -1,0 +1,22 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0d0f14; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; user-select: none; }
+[hidden] { display: none !important; }
+#gameHeader { background: #161a23; padding: 8px 10px; border-bottom: 1px solid #262d3d; display: flex; flex-direction: column; gap: 4px; }
+.hdr-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 6px; }
+select#levelSelect { background: #232936; color: #f1f5f9; border: 1px solid #384259; border-radius: 6px; padding: 3px 6px; font-size: 13px; font-weight: 700; }
+#mechanicBadge { text-align: center; font-size: 12px; font-weight: 700; color: #ffd700; }
+#canvasWrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; }
+#gameCanvas { touch-action: none; border-radius: 10px; border: 2px solid #262d3d; background: #12161f; max-width: 100%; max-height: 100%; }
+#legendBar { background: #161a23; color: #cbd5e1; font-size: 11.5px; text-align: center; padding: 5px 8px; border-top: 1px solid #262d3d; min-height: 28px; }
+#controlBar { background: #161a23; padding: 8px 10px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #262d3d; }
+.action-btns { display: flex; flex-direction: column; gap: 6px; }
+button { background: #232936; color: #f1f5f9; border: 1px solid #384259; border-radius: 8px; padding: 7px 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+button:active { transform: scale(0.96); }
+.btn-primary { background: #00b853; border-color: #00e676; color: #05140c; }
+#installBtn { background: #0e4f5c; border-color: #00ffff; padding: 4px 8px; font-size: 12px; }
+#dpad { touch-action: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dpad-mid { display: flex; gap: 4px; }
+#dpad button { width: 46px; height: 42px; font-size: 20px; padding: 0; background: #263042; border-color: #475569; }
+#winBanner { position: fixed; inset: 0; background: rgba(13,15,20,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; z-index: 50; }
+#winBanner h2 { color: #00e676; font-size: 24px; }
+footer { background: #0d0f14; color: #475569; font-size: 10px; text-align: center; padding-bottom: 4px; }

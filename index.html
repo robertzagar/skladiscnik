@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Skladiščnik — Logična igra</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+  <header id="gameHeader">
+    <div class="hdr-row">
+      <label>Stopnja: <select id="levelSelect" aria-label="Izberi stopnjo"></select></label>
+      <span>Potiski: <strong id="movesCount">0</strong></span>
+      <span>Min: <strong id="parCount">-</strong></span>
+      <span style="color:#ffd700;">Točke: <strong id="pointsCount">0</strong></span>
+      <button type="button" id="installBtn" hidden>Namesti</button>
+    </div>
+    <div id="mechanicBadge">Osnovno potiskanje</div>
+  </header>
+
+  <div id="canvasWrap">
+    <canvas id="gameCanvas" width="440" height="440"></canvas>
+  </div>
+
+  <div id="legendBar">Cilj: škatle na krogce.</div>
+
+  <div id="controlBar">
+    <div class="action-btns">
+      <button type="button" id="undoBtn">Korak nazaj</button>
+      <button type="button" id="restartBtn">Ponovi</button>
+      <button type="button" id="newBtn">Nova plošča</button>
+      <button id="shopBtn" type="button">🎨 Teme</button>
+      <button id="ngPlusBtn" type="button">⏱️ NG+</button>
+    </div>
+    <div id="dpad">
+      <button type="button" id="btnUp" aria-label="Gor">↑</button>
+      <div class="dpad-mid">
+        <button type="button" id="btnLeft" aria-label="Levo">←</button>
+        <button type="button" id="btnDown" aria-label="Dol">↓</button>
+        <button type="button" id="btnRight" aria-label="Desno">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="winBanner" hidden>
+    <h2>Odlično! Stopnja rešena!</h2>
+    <p id="winSummary"></p>
+    <button type="button" id="nextLevelBtn" class="btn-primary">Naslednja stopnja</button>
+  </div>
+
+  <footer>Verzija 1.02</footer>
+  <script src="./generator.js?v=6"></script>
+  <script src="./game.js?v=37"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
+      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+    }
+  </script>
+
+<div id="shopModal" hidden style="position:fixed;inset:0;background:rgba(2,6,23,0.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;">
+  <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;max-width:440px;width:100%;padding:18px;color:#f8fafc;box-shadow:0 20px 45px rgba(0,0,0,0.6);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:1.15rem;">🎨 Trgovina s temami skladišča</h3>
+      <button id="closeShopBtn" type="button" style="background:#1e293b;border:1px solid #475569;color:#e2e8f0;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:0.88rem;color:#94a3b8;">Tvoje točke: <strong id="shopPoints" style="color:#38bdf8;">0</strong> • Odkleni nove kamnite in barvne sloge!</p>
+    <div id="themeList" style="display:grid;gap:8px;max-height:58vh;overflow-y:auto;"></div>
+  </div>
+</div>
+<style>#shopModal[hidden]{display:none!important;}</style>
+
+</body>
+</html>
