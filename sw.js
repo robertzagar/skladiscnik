@@ -1,25 +1,22 @@
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    Promise.allSettled([
-      caches.open('skladisce-cache').then((cache) => {
-        return cache.addAll([
-          './index.html',
-          './style.css',
-          './game.js?v=6',
-          './manifest.json'
-        ]);
-      }),
-      self.skipWaiting()
-    ]).then(() => {
-      console.log('Cache updated and waiting to activate');
-    })
-  );
+const CACHE_NAME = 'skladiscnik-v37';
+const ASSETS = ['./', './index.html', './style.css', './game.js?v=37', './levels.json', './manifest.json'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  self.skipWaiting();
 });
 
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
-    })
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (e) => {
+  e.respondWith(
+    caches.match(e.request).then((cached) => cached || fetch(e.request))
   );
 });

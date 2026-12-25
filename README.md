@@ -1,6 +1,13 @@
 # 📦 Skladiščnik — 200 Logičnih Ugank
 
+### ▶️ **[IGRAJ ZDAJ V BRSKALNIKU / ANDROID PWA](https://robertzagar.github.io/skladiscnik/)**
+
 **Skladiščnik** je spletna miselna igra v slovenščini z **200 stopnjami**, kjer v vlogi skladiščnika premikaš zaboje in kamnite krogle na označena ciljna mesta.
+
+## 📱 Namestitev na Android (brez povezave)
+1. Odpri **[https://robertzagar.github.io/skladiscnik/](https://robertzagar.github.io/skladiscnik/)** v brskalniku **Chrome** na telefonu Android.
+2. Tapni meni (**⋮**) v zgornjem desnem kotu in izberi **Dodaj na začetni zaslon** (*Add to Home screen*) ali **Namesti aplikacijo**.
+3. Igra se zažene čez celoten zaslon in deluje tudi brez internetne povezave.
 
 ## ✨ Glavne značilnosti
 * **200 stopenj v slovenščini:** Postopno stopnjevanje od klasičnih skladišč do zahtevnih večsobnih kompleksov z do 7 oštevilčenimi zaboji.
@@ -13,11 +20,3 @@
   * **Krhka kamnita tla:** Počijo ob prehodu in se spremenijo v brezno — vrstni red potez je ključen.
 * **Trgovina s temami skladišča:** Zbiraj točke in odkleni **6 vizualnih slogov** (*Klasično skladišče*, *Ledeni ledenik*, *Vulkanska livarna*, *Smaragdni tempelj*, *Kraljevi obsidian*, *Zlata mojstrovina*).
 * **Osebni rekordi in New Game+ časovnik:** Spremljaj svoje najboljše število potez na vsaki stopnji in preizkusi hitrostni način (`NG+`).
-
-## 🎮 Kako igrati
-1. Zaženi lokalni spletni strežnik v mapi projekta:
-   ```bash
-   python3 -m http.server 8903
-   ```
-2. Odpri **`http://localhost:8903`** v brskalniku.
-3. Premikaj se s **puščicami** ali tipkami **WASD** (na zaslonih na dotik s potegom prsta).
