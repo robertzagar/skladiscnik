@@ -6,6 +6,27 @@
   <title>Skladiščnik — Logična igra</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css?v=1">
+
+<style>
+  .dpad, #dpad {
+    display: grid !important;
+    grid-template-columns: repeat(3, 68px) !important;
+    grid-template-rows: repeat(2, 58px) !important;
+    gap: 8px !important;
+    justify-content: center !important;
+    margin: 10px auto !important;
+    touch-action: manipulation !important;
+  }
+  .dpad button, #dpad button {
+    width: 68px !important;
+    height: 58px !important;
+    font-size: 1.55rem !important;
+    font-weight: 800 !important;
+    border-radius: 14px !important;
+    touch-action: manipulation !important;
+  }
+</style>
+
 </head>
 <body>
   <header id="gameHeader">
@@ -49,9 +70,9 @@
     <button type="button" id="nextLevelBtn" class="btn-primary">Naslednja stopnja</button>
   </div>
 
-  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v39 🔄</span></footer>
+  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v40 🔄</span></footer>
   <script src="./generator.js?v=6"></script>
-  <script src="./game.js?v=39"></script>
+  <script src="./game.js?v=40"></script>
   <script>
     if ('serviceWorker' in navigator) {
       (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
@@ -72,9 +93,7 @@
 <style>#shopModal[hidden]{display:none!important;}</style>
 
 
-<div id="mobileDpad" style="display:grid;grid-template-columns:repeat(3,68px);grid-template-rows:repeat(2,58px);gap:8px;justify-content:center;margin:12px auto 4px;touch-action:manipulation;">
-  <div></div>
-  <button type="button" data-dir="U" aria-label="Gor" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▲</button>
+<button type="button" data-dir="U" aria-label="Gor" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▲</button>
   <div></div>
   <button type="button" data-dir="L" aria-label="Levo" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">◀</button>
   <button type="button" data-dir="D" aria-label="Dol" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▼</button>
@@ -99,6 +118,34 @@ document.addEventListener('DOMContentLoaded', () => {
         await Promise.all(regs.map(r => r.unregister()));
       }
       location.reload(true);
+    };
+  }
+});
+</script>
+
+
+<script>
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const instBtn = document.getElementById('installBtn');
+  if (instBtn) instBtn.hidden = false;
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const instBtn = document.getElementById('installBtn');
+  if (instBtn) instBtn.hidden = true;
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const instBtn = document.getElementById('installBtn');
+  if (instBtn) {
+    instBtn.onclick = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      instBtn.hidden = true;
     };
   }
 });
