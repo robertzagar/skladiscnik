@@ -31,7 +31,7 @@
       <button type="button" id="restartBtn">Ponovi</button>
       <button type="button" id="newBtn">Nova plošča</button>
       <button id="shopBtn" type="button">🎨 Teme</button>
-      <button id="ngPlusBtn" type="button">⏱️ NG+</button>
+      <button id="ngPlusBtn" type="button" hidden title="New Game+ Hitrostni tek (1–200)">⏱️ NG+</button>
     </div>
     <div id="dpad">
       <button type="button" id="btnUp" aria-label="Gor">↑</button>
@@ -51,7 +51,7 @@
 
   <footer>Verzija 1.02</footer>
   <script src="./generator.js?v=6"></script>
-  <script src="./game.js?v=37"></script>
+  <script src="./game.js?v=38"></script>
   <script>
     if ('serviceWorker' in navigator) {
       (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
@@ -70,6 +70,16 @@
   </div>
 </div>
 <style>#shopModal[hidden]{display:none!important;}</style>
+
+
+<div id="mobileDpad" style="display:grid;grid-template-columns:repeat(3,68px);grid-template-rows:repeat(2,58px);gap:8px;justify-content:center;margin:12px auto 4px;touch-action:manipulation;">
+  <div></div>
+  <button type="button" data-dir="U" aria-label="Gor" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▲</button>
+  <div></div>
+  <button type="button" data-dir="L" aria-label="Levo" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">◀</button>
+  <button type="button" data-dir="D" aria-label="Dol" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▼</button>
+  <button type="button" data-dir="R" aria-label="Desno" style="font-size:1.55rem;font-weight:800;border-radius:14px;background:#1e293b;border:1px solid #475569;color:#f8fafc;cursor:pointer;touch-action:manipulation;">▶</button>
+</div>
 
 </body>
 </html>

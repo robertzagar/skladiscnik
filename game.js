@@ -193,7 +193,12 @@ function tryMove(dirKey) {
     state.points += earned; localStorage.setItem('skl_points', state.points);
     document.getElementById('pointsCount').textContent = state.points;
     const ws = document.getElementById('winStats') || document.getElementById('winDetails'); if (ws) ws.textContent = `Rešeno v ${state.moves} potiskih (najmanj možnih: ${state.par}) • +${earned} točk!`;
-    const wb = document.getElementById('winBanner');
+    if (state.level >= 200) {
+        localStorage.setItem('skl_completed_200', '1');
+        const ngB = document.getElementById('ngPlusBtn');
+        if (ngB) ngB.hidden = false;
+      }
+      const wb = document.getElementById('winBanner');
       const bestMap = JSON.parse(localStorage.getItem('skl_best_moves') || '{}');
       const prevBest = bestMap[state.level];
       const newBest = prevBest === undefined ? state.moves : Math.min(prevBest, state.moves);
@@ -600,15 +605,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   const ngBtn = document.getElementById('ngPlusBtn');
   const timerHud = document.getElementById('timerHud');
   const timerCnt = document.getElementById('timerCount');
+  const beat200 = localStorage.getItem('skl_completed_200') === '1';
   if (ngBtn && timerHud) {
+    ngBtn.hidden = !beat200;
     timerHud.hidden = !ngPlusActive;
     ngBtn.onclick = () => {
-      ngPlusActive = !ngPlusActive;
-      localStorage.setItem('skl_ngplus', ngPlusActive ? '1' : '0');
-      timerHud.hidden = !ngPlusActive;
-      if (ngPlusActive) ngStartTime = performance.now();
+      ngPlusActive = true;
+      localStorage.setItem('skl_ngplus', '1');
+      timerHud.hidden = false;
+      ngStartTime = performance.now();
+      state.level = 1;
+      localStorage.setItem('skl_level', 1);
+      generateSolvableLevel(1);
     };
   }
+  document.querySelectorAll('#mobileDpad button[data-dir]').forEach((btn) => {
+    const dir = btn.getAttribute('data-dir');
+    const fire = (e) => {
+      e.preventDefault();
+      if (typeof tryMove === 'function') tryMove(dir);
+    };
+    btn.addEventListener('pointerdown', fire);
+  });
   setInterval(() => {
     if (ngPlusActive && timerCnt && !state.solved) {
       const sec = (performance.now() - ngStartTime) / 1000;

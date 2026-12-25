@@ -1,5 +1,5 @@
-const CACHE_NAME = 'skladiscnik-v37';
-const ASSETS = ['./', './index.html', './style.css', './game.js?v=37', './levels.json', './manifest.json'];
+const CACHE_NAME = 'skladiscnik-v38';
+const ASSETS = ['./', './index.html', './style.css', './game.js?v=38', './levels.json', './manifest.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
