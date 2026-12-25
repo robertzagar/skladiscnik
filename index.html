@@ -7,26 +7,6 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css?v=1">
 
-<style>
-  .dpad, #dpad {
-    display: grid !important;
-    grid-template-columns: repeat(3, 68px) !important;
-    grid-template-rows: repeat(2, 58px) !important;
-    gap: 8px !important;
-    justify-content: center !important;
-    margin: 10px auto !important;
-    touch-action: manipulation !important;
-  }
-  .dpad button, #dpad button {
-    width: 68px !important;
-    height: 58px !important;
-    font-size: 1.55rem !important;
-    font-weight: 800 !important;
-    border-radius: 14px !important;
-    touch-action: manipulation !important;
-  }
-</style>
-
 </head>
 <body>
   <header id="gameHeader">
@@ -50,7 +30,6 @@
     <div class="action-btns">
       <button type="button" id="undoBtn">Korak nazaj</button>
       <button type="button" id="restartBtn">Ponovi</button>
-      <button type="button" id="newBtn">Nova plošča</button>
       <button id="shopBtn" type="button">🎨 Teme</button>
       <button id="ngPlusBtn" type="button" hidden title="New Game+ Hitrostni tek (1–200)">⏱️ NG+</button>
     </div>
@@ -70,9 +49,9 @@
     <button type="button" id="nextLevelBtn" class="btn-primary">Naslednja stopnja</button>
   </div>
 
-  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v40 🔄</span></footer>
+  <footer>Verzija <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v41 🔄</span></footer>
   <script src="./generator.js?v=6"></script>
-  <script src="./game.js?v=40"></script>
+  <script src="./game.js?v=41"></script>
   <script>
     if ('serviceWorker' in navigator) {
       (location.hostname === 'localhost' ? navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())) : navigator.serviceWorker.register('./sw.js'));
